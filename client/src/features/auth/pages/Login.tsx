@@ -1,6 +1,6 @@
 import { useState } from "react";
-import heroImage from "@/features/auth/assets/hero.jpeg";
 import { BikeIcon, Lock, Mail, UserIcon } from "lucide-react";
+import heroImage from "@/assets/hero.jpeg";
 import { Link } from "react-router-dom";
 import AppLoading from "@/components/ui/AppLoading";
 
@@ -11,7 +11,7 @@ const Login = () => {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.SubmitEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     setTimeout(() => {
@@ -40,7 +40,7 @@ const Login = () => {
         </div>
         {/* Right Container */}
         <div className="flex-1 h-screen bg-app-cream px-4 overflow-hidden">
-          <div className="flex flex-col items-center h-full w-full max-w-lg mx-auto pt-18 gap-y-4">
+          <div className="flex flex-col items-center h-full w-full max-w-md mx-auto pt-18 gap-y-4">
             {/* Form Header */}
             <div className="flex flex-col justify-center items-center w-full gap-y-4">
               <Link to={"/"} className="flex items-center gap-x-2 mb-8">
@@ -60,7 +60,7 @@ const Login = () => {
                   onClick={() => setIsLogin((isLogin) => !isLogin)}
                   className="text-orange-500 font-semibold hover:text-orange-600 transition-colors"
                 >
-                  {isLogin ? "Create one" : "Sign in"}
+                  {isLogin ? "Create one" : "Please Sign in"}
                 </button>
               </div>
             </div>
@@ -124,7 +124,13 @@ const Login = () => {
                 disabled={loading}
                 className="mt-4 w-full bg-app-green text-white font-semibold py-3 rounded-xl hover:bg-app-green-lighter transition-colors"
               >
-                {loading ? <AppLoading /> : isLogin ? "Sign In" : "Sign Up"}
+                {loading ? (
+                  <AppLoading className="flex justify-center w-full" />
+                ) : isLogin ? (
+                  "Sign In"
+                ) : (
+                  "Sign Up"
+                )}
               </button>
             </form>
           </div>
