@@ -18,7 +18,7 @@ import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 const Products = () => {
-  const productsPerPage = 8;
+  const productsPerPage = 12;
   const [searchParams, setsearchParams] = useSearchParams();
   const [products, setProducts] = useState<Product[]>([]);
 
@@ -82,13 +82,18 @@ const Products = () => {
     }
 
     setProducts(filteredProducts);
-
-    setLoading(false);
   };
 
   useEffect(() => {
+    setLoading(true);
     fetchProducts();
     window.scrollTo({ top: 0, behavior: "smooth" });
+
+    const timerId = window.setTimeout(() => {
+      setLoading(false);
+    }, 400);
+
+    return () => window.clearTimeout(timerId);
   }, [category, organic, sort, page, minPrice, maxPrice]);
 
   useEffect(() => {
@@ -237,8 +242,8 @@ const Products = () => {
 
             <div className="mt-6">
               {loading ? (
-                <div className="rounded-3xl bg-white p-10 text-center text-app-text-light">
-                  <AppLoading />
+                <div className="flex min-h-80 items-center justify-center text-app-text-light">
+                  <AppLoading className="size-8" />
                 </div>
               ) : products.length === 0 ? (
                 <div className="flex min-h-100 flex-col items-center justify-center rounded-3xl bg-white p-10 text-center gap-4">
