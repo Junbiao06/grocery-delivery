@@ -26,10 +26,8 @@ const AppTopBanner = () => {
     Math.floor(Math.random() * bannerMessages.length),
   );
   const nextIndex = (activeIndex + 1) % bannerMessages.length;
-  const activeBanner = bannerMessages[activeIndex];
-  const nextBanner = bannerMessages[nextIndex];
-
   const [isMoving, setIsMoving] = useState(false);
+
   useEffect(() => {
     if (!bannerVisible || isMoving) return;
 
@@ -66,13 +64,13 @@ const AppTopBanner = () => {
         )}
       >
         <div className="flex h-10 items-center justify-center gap-x-2 px-8">
-          {nextBanner.icon}
-          <span className="truncate">{nextBanner.text}</span>
+          {bannerMessages[nextIndex].icon}
+          <span className="truncate">{bannerMessages[nextIndex].text}</span>
         </div>
 
         <div className="flex h-10 items-center justify-center gap-x-2 px-8">
-          {activeBanner.icon}
-          <span className="truncate">{activeBanner.text}</span>
+          {bannerMessages[activeIndex].icon}
+          <span className="truncate">{bannerMessages[activeIndex].text}</span>
         </div>
       </div>
 

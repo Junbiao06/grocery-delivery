@@ -1,9 +1,5 @@
 const ProductPage = () => {
-  return (
-    <div className="">
-      ProductPage
-    </div>
-  )
-}
+  return <div className="">ProductsPage</div>;
+};
 
-export default ProductPage
+export default ProductPage;

@@ -1,5 +1,7 @@
 import { useCartStore } from "@/stores/cartStore";
+import { scrollLock } from "@/lib/scrollLock";
 import { ArrowRight, ShoppingBagIcon, XIcon } from "lucide-react";
+import { useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 const AppCartSidebar = () => {
@@ -16,15 +18,20 @@ const AppCartSidebar = () => {
   } = useCartStore(
     useShallow((state) => ({
       items: state.items,
-      isCartOpen: state.isCartOpen,
-      setIsCartOpen: state.setIsCartOpen,
       cartCount: state.cartCount,
       cartTotal: state.cartTotal,
-      removeFromCart: state.removeFromCart,
+      isCartOpen: state.isCartOpen,
+      setIsCartOpen: state.setIsCartOpen,
       updateQuantity: state.updateQuantity,
+      removeFromCart: state.removeFromCart,
       clearCart: state.clearCart,
     })),
   );
+
+  useEffect(() => {
+    if (!isCartOpen) return;
+    return scrollLock();
+  }, [isCartOpen]);
 
   if (!isCartOpen) return null;
 

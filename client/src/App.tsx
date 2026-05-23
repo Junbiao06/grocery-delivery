@@ -12,11 +12,13 @@ import MyOrders from "@/features/orders/pages/MyOrders";
 import OrderTracking from "@/features/orders/pages/OrderTracking";
 import Addresses from "@/features/addresses/pages/Addresses";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import ScrollToTop from "@/components/ScrollToTop";
 
 const App = () => {
   return (
     <>
       <AppToaster />
+      <ScrollToTop />
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/" element={<AppLayout />}>
