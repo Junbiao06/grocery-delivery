@@ -1,13 +1,14 @@
 import AppLoading from "@/components/ui/AppLoading";
+import AppBreadcrumb from "@/components/ui/AppBreadcrumb";
 import OrderItemsCard from "@/features/orders/components/OrderItemsCard";
 import OrderTimeLine from "@/features/orders/components/OrderTimeLine";
 import OrderTrackingHero from "@/features/orders/components/OrderTrackingHero";
 import OrderTrackingSidebar from "@/features/orders/components/OrderTrackingSidebar";
 import { dummyDashboardOrdersData } from "@/features/orders/assets";
 import type { DashboardOrder } from "@/features/orders/components/orderTrackingUtils";
-import { ArrowLeftIcon, ChevronRightIcon, HomeIcon } from "lucide-react";
+import { ArrowLeftIcon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 const OrderTracking = () => {
   const currency = import.meta.env.VITE_CURRENCY_SYMBOL || "$";
@@ -53,29 +54,13 @@ const OrderTracking = () => {
   return (
     <div className="min-h-screen bg-app-cream px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <nav className="mb-5 text-sm" aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-2 text-app-text-light">
-            <li>
-              <Link to="/" className="hover:text-app-green" aria-label="Home">
-                <HomeIcon className="size-4" />
-              </Link>
-            </li>
-            <li aria-hidden="true">
-              <ChevronRightIcon className="size-4" />
-            </li>
-            <li>
-              <Link to="/orders" className="hover:text-app-green">
-                My Orders
-              </Link>
-            </li>
-            <li aria-hidden="true">
-              <ChevronRightIcon className="size-4" />
-            </li>
-            <li className="font-medium text-app-text" aria-current="page">
-              #{order._id.slice(-8).toUpperCase()}
-            </li>
-          </ol>
-        </nav>
+        <AppBreadcrumb
+          className="mb-5"
+          items={[
+            { label: "My Orders", to: "/orders" },
+            { label: `#${order._id.slice(-8).toUpperCase()}` },
+          ]}
+        />
 
         <button
           className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-app-text-light hover:text-app-green"
