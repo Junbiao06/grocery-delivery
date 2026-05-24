@@ -1,16 +1,14 @@
 import AppLoading from "@/components/ui/AppLoading";
+import AppBreadcrumb from "@/components/ui/AppBreadcrumb";
 import { dummyProducts } from "@/features/home/assets";
 import ProductCard from "@/features/products/components/ProductCard";
 import {
   ChevronDownIcon,
-  ChevronRightIcon,
   FlameIcon,
-  HomeIcon,
   PackageSearchIcon,
   Zap,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 
 const FlashDeals = () => {
   const [sort, setSort] = useState("discount-desc");
@@ -55,21 +53,7 @@ const FlashDeals = () => {
   return (
     <div className="min-h-screen bg-app-cream pb-32">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <nav className="mb-4 text-sm" aria-label="Breadcrumb">
-          <ol className="flex items-center gap-2 text-app-text-light">
-            <li>
-              <Link to="/" className="hover:text-app-green" aria-label="Home">
-                <HomeIcon className="size-4" />
-              </Link>
-            </li>
-            <li aria-hidden="true">
-              <ChevronRightIcon className="size-4" />
-            </li>
-            <li className="font-medium text-app-text" aria-current="page">
-              Flash Deals
-            </li>
-          </ol>
-        </nav>
+        <AppBreadcrumb className="mb-4" items={[{ label: "Flash Deals" }]} />
 
         <section className="relative min-h-72 overflow-hidden rounded-3xl bg-app-orange text-white shadow-sm my-12">
           <div className="absolute inset-0 bg-app-orange/70" />

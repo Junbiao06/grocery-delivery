@@ -1,11 +1,10 @@
+import AppBreadcrumb from "@/components/ui/AppBreadcrumb";
 import { categoriesData, dummyProducts } from "@/features/home/assets";
 import ProductCard from "@/features/products/components/ProductCard";
 import { cn } from "@/lib/utils";
 import { useCartStore } from "@/stores/cartStore";
 import {
   ArrowLeftIcon,
-  ChevronRightIcon,
-  HomeIcon,
   MinusIcon,
   PackageCheckIcon,
   PlusIcon,
@@ -119,44 +118,21 @@ const ProductPage = () => {
   return (
     <div className="min-h-screen bg-app-cream pb-32">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-4">
-        <nav className="mb-4 text-sm" aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-2 text-app-text-light">
-            <li>
-              <Link to="/" className="hover:text-app-green" aria-label="Home">
-                <HomeIcon className="size-4" />
-              </Link>
-            </li>
-            <li aria-hidden="true">
-              <ChevronRightIcon className="size-4" />
-            </li>
-            <li>
-              <Link to="/products" className="hover:text-app-green">
-                Products
-              </Link>
-            </li>
-            {category && (
-              <>
-                <li aria-hidden="true">
-                  <ChevronRightIcon className="size-4" />
-                </li>
-                <li>
-                  <Link
-                    to={`/products?category=${category.slug}`}
-                    className="hover:text-app-green"
-                  >
-                    {category.name}
-                  </Link>
-                </li>
-              </>
-            )}
-            <li aria-hidden="true">
-              <ChevronRightIcon className="size-4" />
-            </li>
-            <li className="font-medium text-app-text" aria-current="page">
-              {product.name}
-            </li>
-          </ol>
-        </nav>
+        <AppBreadcrumb
+          className="mb-4"
+          items={[
+            { label: "Products", to: "/products" },
+            ...(category
+              ? [
+                  {
+                    label: category.name,
+                    to: `/products?category=${category.slug}`,
+                  },
+                ]
+              : []),
+            { label: product.name },
+          ]}
+        />
 
         <button
           className="mb-5 inline-flex items-center gap-2 text-md font-semibold text-app-text-light hover:text-app-green ml-5"

@@ -28,7 +28,7 @@ const ProductFilters = ({
           <h2 className="text-lg font-semibold text-app-text">Filters</h2>
           {hasFilters && (
             <button
-              className="rounded-2xl px-2 py-0.5 text-sm font-medium text-app-error hover:bg-app-error/30"
+              className="rounded-full border border-app-border bg-white px-4 py-2 text-sm font-semibold text-app-text-light shadow-sm transition-colors hover:border-app-orange/40 hover:bg-app-orange/10 hover:text-app-orange"
               onClick={clearFilters}
             >
               Clear all
