@@ -2,10 +2,12 @@ import { useCartStore } from "@/stores/cartStore";
 import { scrollLock } from "@/lib/scrollLock";
 import { ArrowRight, ShoppingBagIcon, XIcon } from "lucide-react";
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 
 const AppCartSidebar = () => {
   const currency = import.meta.env.VITE_CURRENCY_SYMBOL || "$";
+  const navigate = useNavigate();
   const {
     items,
     isCartOpen,
@@ -50,7 +52,7 @@ const AppCartSidebar = () => {
             <ShoppingBagIcon className="size-6" />
             <h2 className="text-lg font-semibold">Shopping Cart</h2>
             <div className="text-sm px-2 py-0.5 rounded-2xl bg-app-text-light/20 text-black ml-2">
-              {cartCount}{" "}
+              {cartCount}
               {cartCount === 1 || cartCount === 0 ? "item" : "items"}
             </div>
           </div>
@@ -190,7 +192,13 @@ const AppCartSidebar = () => {
               >
                 Clear
               </button>
-              <button className="flex-3 rounded-full bg-app-green px-4 py-2.5 text-sm font-semibold text-white hover:bg-app-green-light flex items-center gap-x-2 justify-center">
+              <button
+                className="flex-3 rounded-full bg-app-green px-4 py-2.5 text-sm font-semibold text-white hover:bg-app-green-light flex items-center gap-x-2 justify-center"
+                onClick={() => {
+                  setIsCartOpen(false);
+                  navigate("/checkout");
+                }}
+              >
                 <span>Proceed to Checkout</span>
                 <ArrowRight className="size-4" />
               </button>
