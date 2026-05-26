@@ -64,6 +64,10 @@ app.use((error: any, req: Request, res: Response, next: NextFunction) => {
 
 await connectDB();
 
-app.listen(port, () => {
-  console.log(`Server is running at http://localhost:${port}`);
-});
+if (process.env.VERCEL !== "1") {
+  app.listen(port, () => {
+    console.log(`Server is running at http://localhost:${port}`);
+  });
+}
+
+export default app;
