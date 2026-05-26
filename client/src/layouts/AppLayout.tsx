@@ -1,15 +1,19 @@
 import { Outlet } from "react-router-dom";
+import AppTopBanner from "./components/AppTopBanner";
+import AppNavbar from "./components/AppNavbar";
+import AppFooter from "./components/AppFooter";
+import AppCartSidebar from "./components/AppCartSidebar";
 
 const AppLayout = () => {
   return (
     <>
-      <p>banner</p>
-      <p>navbar</p>
-      <main className="min-h-screen">
+      <AppTopBanner />
+      <AppNavbar />
+      <main className="min-h-screen w-full max-w-full overflow-x-clip">
         <Outlet />
       </main>
-      <p>footer</p>
-      <p>cartsidebar</p>
+      <AppFooter />
+      <AppCartSidebar />
     </>
   );
 };
