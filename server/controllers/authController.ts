@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import { User } from "../models/index.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import { isAdminEmail } from "../utils/adminEmails.js";
 
 const generateToken = (id: string) => {
   const jwtSecret = process.env.JWT_SECRET as string;
@@ -9,14 +10,6 @@ const generateToken = (id: string) => {
   return jwt.sign({ id }, jwtSecret, {
     expiresIn: "30d",
   });
-};
-
-const getAdminStatus = (email: string | null | undefined): boolean => {
-  if (!email) return false;
-  const adminEmails = process.env.ADMIN_EMAILS
-    ? process.env.ADMIN_EMAILS.split(",").map((e) => e.trim().toLowerCase())
-    : [];
-  return adminEmails.includes(email.toLowerCase());
 };
 
 // Register
@@ -45,7 +38,7 @@ export const register = async (req: Request, res: Response) => {
   const token = generateToken(user.id);
   const userData = user.toObject();
   delete userData.password;
-  userData.isAdmin = getAdminStatus(userData.email);
+  userData.isAdmin = isAdminEmail(userData.email);
 
   res.status(201).json({ token, user: userData });
 };
@@ -74,7 +67,7 @@ export const login = async (req: Request, res: Response) => {
   const token = generateToken(user.id);
   const userData = user.toObject();
   delete userData.password;
-  userData.isAdmin = getAdminStatus(userData.email);
+  userData.isAdmin = isAdminEmail(userData.email);
 
   return res.status(200).json({ token, user: userData });
 };

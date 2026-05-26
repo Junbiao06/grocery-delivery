@@ -9,6 +9,7 @@ const connectDB = async () => {
     await mongoose.connect(process.env.MONGODB_URI as string);
   } catch (err) {
     console.error("Failed to connect to MongoDB: ", err);
+    throw err;
   }
 };
 
